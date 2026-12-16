@@ -24,10 +24,10 @@ def test_hmac_tamper_rejected():
 
 
 def test_self_healing_and_dlq_replay():
-    # 1. Drifted schema auto-heals
+    # 1. Drifted schema with currency symbol auto-heals and converts USD -> INR
     r1 = client.post("/ingest/v1/events", headers=HEADERS, json={
         "source_system": "sap-legacy",
-        "payload": {"clientId": "cust-501", "txn_amount": ".00", "ccy": "usd"}
+        "payload": {"clientId": "cust-501", "txn_amount": "USD 100.00", "ccy": "usd"}
     })
     assert r1.status_code == 200
     assert r1.json()["outcome"] == "HEALED_AND_INGESTED"
